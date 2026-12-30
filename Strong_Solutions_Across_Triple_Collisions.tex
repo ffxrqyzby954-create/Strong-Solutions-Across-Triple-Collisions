@@ -1,0 +1,333 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,microtype}
+\usepackage[letterpaper,textwidth=6.15in,textheight=8.85in,centering,headheight=14pt,headsep=18pt]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{23,65,91}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\hypersetup{pdfauthor={Zhouding Liu},pdfdisplaydoctitle=true}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\F}{\mathcal F}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\supp}{supp}
+\allowdisplaybreaks[2]
+\emergencystretch=2em
+\raggedbottom
+
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\calK}{\mathcal K}
+\title[Strong solutions across triple collisions]{Strong solutions across triple collisions\\ of competing Brownian particles}
+\author{Zhouding Liu}
+\date{December 30, 2026 \enspace$\cdot$\enspace Preliminary research draft, version 1.0}
+\subjclass[2020]{60H10, 60J65, 60J55, 91G30}
+\keywords{Rank-based diffusion, triple collision, pathwise uniqueness, stochastic portfolio theory}
+\begin{document}
+\begin{abstract}
+For three competing Brownian particles we prove pathwise uniqueness on the collision side of a nonconstant arithmetic progression of rank variances, in a neighborhood of each such progression. In this region a triple collision occurs almost surely and the named equations have a global strong solution. This gives a negative answer to the conjecture of Ichiba, Karatzas and Shkolnikov following their Theorem~2. The proof compares two solutions driven by the same named noises. Close to a single collision face, their projected difference has a Cauchy exit law in the tangential direction. Two successive faces contract a small fractional moment. A corrected log radius of the ranked gaps controls the number of opportunities for the solutions to separate at the vertex.
+\end{abstract}
+\maketitle
+
+\section{The result}
+
+Number the ranks from smallest to largest and break ties by index. On a filtered probability space carrying a standard three-dimensional Brownian motion $W$, consider
+\begin{equation}\label{eq:sde}
+ dX_i(t)=\sigma_{\rk_i(X(t))}\dd W_i(t),\qquad i=1,2,3.
+\end{equation}
+The noises are attached to names. Write $v_i=\sigma_i^2>0$, with $\sigma_i>0$, and let
+\[
+ \Delta=v_1+v_3-2v_2,\qquad
+ \tau=\inf\{t\ge0:X_1(t)=X_2(t)=X_3(t)\}.
+\]
+Pairwise ties take zero Lebesgue time by the occupation density formula, since each pairwise difference has quadratic variation rate bounded away from zero. The tie convention therefore gives the same equation in stochastic integral form as the rank indicators in \cite{IKS}. In a market interpretation the $X_i$ are log capitalizations and the volatility of a company changes whenever its rank changes.
+
+\begin{theorem}\label{main}
+Fix $v^*\in(0,\infty)^3$ with $v_1^*+v_3^*=2v_2^*$ and $v_1^*\ne v_3^*$. There is a neighborhood of $v^*$ in which, for every $v$ with $\Delta>0$, \eqref{eq:sde} has pathwise uniqueness and a global strong solution from every deterministic initial configuration. From distinct initial positions, $\Prob(\tau<\infty)=1$ for all these $v$.
+\end{theorem}
+
+For example, the conclusion holds for $(v_1,v_2,v_3)=(1,2,3+\eps)$ for all sufficiently small $\eps>0$. The theorem gives an existence interval without a numerical lower bound on its length. It suffices to take zero drifts to decide the general conjecture.
+
+Bass and Pardoux \cite{BP} give the weak theory for the uniformly elliptic piecewise constant coefficients. Ichiba, Karatzas and Shkolnikov \cite[Theorems 1 and 2]{IKS} give the positive probability of a triple collision for $\Delta>0$ and strong uniqueness up to that collision. Immediately after Theorem~2 they conjecture that strong solutions fail to exist beyond the first triple collision. Theorem~\ref{main} disproves that prediction. It leaves the behavior far from the arithmetic progression undetermined. The degenerate systems of Ichiba and Karatzas \cite{IK} can lose strength at a triple collision. Strict ellipticity enters several steps below.
+
+\subsection*{Proof strategy}
+Let $P$ denote orthogonal projection onto the plane $H=\{\sum_i x_i=0\}$.
+For any two solutions with common $W$ set
+\[
+ Z=PX,\quad \widetilde Z=P\widetilde X,\quad D=Z-\widetilde Z,\quad d=|D|.
+\]
+The two projected equations are autonomous. Off the origin, an equality $D=0$ persists locally by the two-particle theorem. The issue is possible separation from the simultaneous origin. We will use a radius $R=R(Z)\asymp |Z|$ and put $M=R\vee d$. For some $0<p<q$ and $0<a<1$, the function
+\begin{equation}\label{eq:V}
+ V=M^p\min\{1,(d/(aM))^q\},\qquad V(0,0)=0,
+\end{equation}
+contracts in conditional expectation over suitable random intervals whenever $d>0$. For $d\ll R$ the intervals correspond to changes of collision face. For $d\ge aR$ a common driving signal can put both systems in the same ordering and make $R$ large compared with $d$.
+The exponent $p$ can be very small. We choose it before restricting the positive defect $\Delta$ in the final occupation estimate.
+
+Throughout the proof take $v$ in a fixed compact neighborhood $\calK$ of $v^*$ in the positive octant, restricted to $\Delta\ge0$. Choose it so that adjacent volatilities are separated by a strictly positive constant. Constants in estimates are uniform over this set unless they are explicitly chosen later. We work with arbitrary pairs of weak solutions on a common filtration. Every estimate starting at a stopping time is conditional on the past there. Brownian scaling allows lengths to be divided by a known positive length $l$ and elapsed times by $l^2$. No Markov property of the pair is used.
+
+\section{A radius with small logarithmic drift}
+
+Let $G=(X_{(2)}-X_{(1)}, X_{(3)}-X_{(2)})^\top$ be the gaps. The usual ranked semimartingale decomposition gives Brownian covariance and directions of reflection
+\begin{equation}\label{eq:gap}
+ A=\begin{pmatrix}v_1+v_2&-v_2\\-v_2&v_2+v_3\end{pmatrix},
+ \qquad u_1=(1,-1/2)^\top,\quad u_2=(-1/2,1)^\top .
+\end{equation}
+Here $u_i$ acts on $\{G_i=0\}$. We use this formula only away from $G=0$, where it also follows directly from Tanaka's formula on each two-rank patch. All functions to which we apply it at the vertex will be constant nearby.
+
+Use polar coordinates $(\rho,\theta)$ in the wedge $A^{-1/2}\R_+^2$, for the point $A^{-1/2}G$. Measure $\theta$ from face 1 to face 2 and denote the angle of the wedge by $\xi$. On each face the reflection vector is, up to a positive multiple, the inward unit normal plus $r_i$ times the outward radial unit vector, where
+\[
+ r_1=\frac{v_2-v_1}{2\sqrt{\det A}},\qquad
+ r_2=\frac{v_2-v_3}{2\sqrt{\det A}}.
+\]
+Indeed, on face 1 take the scalar products of $A^{-1/2}u_1$ with $A^{1/2}e_1/\sqrt{A_{11}}$ and $A^{-1/2}e_2/|A^{-1/2}e_2|$. The ratio of the second to the first gives $r_1$, and exchanging the indices gives $r_2$.
+
+Set
+\[
+ \kappa=-\frac{r_1+r_2}{2\xi}=\frac{\Delta}{4\xi\sqrt{\det A}},
+ \qquad h(\theta)=-r_1\theta-\kappa\theta^2,\qquad
+ R=\rho e^{h(\theta)} .
+\]
+Put $R=0$ at the vertex. On $\calK$, the three radii $\rho,R,|Z|$ are uniformly comparable. Since $h'(0)=-r_1$ and $h'(\xi)=r_2$, the reflection terms in $\log R$ vanish. Until the vertex is reached,
+\begin{equation}\label{eq:log}
+ d\log R=dN-\kappa\,\rho^{-2}\dd t,\qquad
+ d\la N\ra=(1+h'(\theta)^2)\rho^{-2}\dd t,
+\end{equation}
+where $N$ is a continuous local martingale.
+
+\begin{lemma}\label{occ}
+For $0<\eta<1$ and $\kappa\le\eta/4$, for every finite $T$ and deterministic starting position,
+\begin{equation}\label{eq:occupation}
+ \E\int_0^T\ind_{\{R_s\le b\}}\dd s\le C_{T,\eta} b^{2-\eta},
+ \qquad 0<b\le1 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+The drift of $R^\eta$ off zero is
+\[
+ R^\eta\rho^{-2}
+ \big\{\tfrac12\eta^2(1+h'(\theta)^2)-\eta\kappa\big\}
+ \ge c\eta^2 R^{\eta-2}.
+\]
+Compose $R^\eta$ with a nondecreasing smooth convex function equal to zero below $u>0$ with derivative one above $2u$, and bounded above by the identity on the positive half-line. It\^o's formula gives
+$c\eta^2\E\int_0^T\ind_{\{R_s^\eta>2u\}}R_s^{\eta-2}\dd s\le\E R_T^\eta$.
+The martingale integrand for each fixed cutoff is bounded, and the right side is finite by bounded volatility. Let $u$ decrease to zero. The set of vertex times is Lebesgue null, since it is contained in a pairwise tie set. This proves \eqref{eq:occupation}.
+\end{proof}
+
+\section{One face}
+
+\subsection{Angular stopping intervals}
+The three lines $z_i=z_j$ divide $H$ into six sectors of angle $\pi/3$. We call each of the six rays a face. Its unit tangent is the radial vector along it. Choose a closest face at the start of an interval, using any fixed tie rule. The initial angular distance is at most $\pi/6$. End the interval when the direction of $Z$ first differs from the chosen face by $\pi/4$. For the second interval choose the nearest face again. It is one of the two neighbors, at angular distance $\pi/12$ at the switch. We call these intervals full passages. We will also stop them early.
+
+On the closed wedge of half-angle $\pi/4$ around the chosen ray, the two coordinates on that ray's tie line are separated from the third coordinate by at least $c|Z|$ in absolute value. In particular, the third coordinate is always the same extreme rank. Choose $0<b_0<1$ so small that if $d\le b_0 R$, the third coordinate in $\widetilde Z$ has this same rank. A stopped passage runs up to the angular exit or the first time $d=0$ or $d\ge b_0R$, whichever comes first. We use the latter two events as interrupts, including ties at exit.
+
+\begin{lemma}\label{angular}
+A full passage ends in finite time before the vertex almost surely. Its clock length in $\dd s=|Z|^{-2}\dd t$ has a uniformly bounded exponential moment of some positive order. The probability of visiting the central ray before angular exit is bounded below by $c_0>0$. Over at most two successive passages, allowing early stopping, put $J=\sup_u|\log(R_u/R_0)|$ with the supremum over the intervals. For some $\lambda>0$,
+\begin{equation}\label{eq:rad}
+ \E e^{\lambda J}\le C,\qquad
+ \E (R_{\rm end}/R_0)^{-w}\le 1+C\kappa w+C w^2
+ \quad (0\le w\le\lambda/2).
+\end{equation}
+\end{lemma}
+\begin{proof}
+The covariance of $Z$ restricted to $H$ has eigenvalues bounded above and bounded away from zero. In the indicated clock the angular process has bounded drift and quadratic variation rate between two positive constants by It\^o's formula. The clock cannot end at a finite value inside the wedge, since \eqref{eq:log} would then give a finite limiting log radius, precluding both arrival at the vertex and infinite physical time.
+
+For the angular displacement $x$ in $[-l,l]$, $l=\pi/4$, the function $\cosh(Kl)-\cosh(Kx)$ has drift at most $-1$ for large fixed $K$. This gives a uniform bound on the conditional expected clock time remaining and hence a geometric tail by iteration. For $x\in[0,l]$, the function $(e^{-Kx}-e^{-Kl})/(1-e^{-Kl})$ has nonnegative drift. Stopping at $0$ or $l$ bounds the hitting probability below by its initial value. Use reflection for $x<0$ and $|x_0|\le\pi/6$.
+
+The martingale in \eqref{eq:log} has bounded quadratic variation rate in this clock. Splitting at clock time $z$ and using the exponential martingale maximal inequality up to $z$ gives an exponential tail for $J$ (with constants adjusted for the drift). Iteration handles a second passage. The expected log increment is $-\kappa\E\int \rho^{-2}\dd t\ge-C\kappa$ by optional sampling. Taylor's inequality with the exponential moment gives \eqref{eq:rad}.
+\end{proof}
+
+\subsection{The difference at a face}
+Fix a stopped passage for the pair $i,j$, with remaining index $k$. Use the orthonormal frame
+\[
+ n=(e_i-e_j)/\sqrt2,\qquad m=(e_i+e_j-2e_k)/\sqrt6
+\]
+in $H$, with the sign of $m$ immaterial. Write $U=n\cdot D$, $L=m\cdot D$. If the two orderings agree, $D$ is constant in stochastic differential form. During a disagreement the adjacent volatilities are interchanged. Thus
+\begin{equation}\label{eq:clock}
+ d\la U\ra=3\,d\la L\ra
+ =\gamma^2\ind_{\{(n\cdot Z)(n\cdot\widetilde Z)<0\}}\dd t,
+ \qquad d\la U,L\ra=0,
+\end{equation}
+where $\gamma$ is the difference of the two adjacent volatilities. In fact the driving combinations for $U,L$ on disagreement are $(W_i+W_j)/\sqrt2$ and $(W_i-W_j)/\sqrt2$, up to predictable signs and the constants $\gamma,\gamma/\sqrt3$. The scalar $n\cdot Z$ has constant quadratic variation rate $(v_l+v_{l+1})/2$ on this passage, where $l,l+1$ are the interacting ranks.
+
+Once $U$ hits zero it stays there on the passage. Indeed, the two signed coordinate gaps then solve the same scalar equation driven by a constant nonzero multiple of $(W_i-W_j)/\sqrt2$ plus a constant times the sign of the gap times the differential of $(W_i+W_j)/\sqrt2$. Pathwise uniqueness for this perturbed Tanaka equation follows from \cite{Prokaj}. This also proves that $D=0$ persists until $Z=0$ whenever the two projections meet away from the origin, by localization on the faces and in the open sectors.
+
+Write $d_0>0$ for the starting difference norm, $e=D_0/d_0$ and $\zeta$ for the stopped passage end. The time change in \eqref{eq:clock} gives
+\begin{equation}\label{eq:moment}
+ \E \sup_{u\le\zeta}(d_u/d_0)^s\le C_s,\qquad 0<s<1 .
+\end{equation}
+To see this, continue the stopped planar martingale $(U,\sqrt3 L)$ by an independent planar Brownian motion after $\zeta$ and use its common bracket as clock. In this clock it is a planar Brownian motion up to the first hit of $U=0$, possibly stopped earlier. The normal coordinate before the hit has maximum tail at most $|U_0|/z$ at level $z>|U_0|$. The tangent displacement up to the hit has maximum tail bounded by $C|U_0|/z$ by reflection conditional on the normal hitting time and the Cauchy law at that time. If $U_0=0$ the difference is constant. This proves \eqref{eq:moment}.
+
+Let $A_0$ be the event that the ordering may start to differ during the passage. Precisely, let $\nu$ be the first time $(n\cdot Z)(n\cdot\widetilde Z)\le0$ and take $A_0=\{\nu\le\zeta\}$, with $\nu=0$ allowed. Prior to $\nu$, $D=D_0$, and on $A_0$, $|n\cdot Z_\nu|\le d_0$. The geometry implies
+\begin{equation}\label{eq:prob}
+ \Prob(\text{interrupt})=o(1),\qquad
+ \Prob(A_0)\ge c_0-o(1)
+ \quad\text{as }d_0/R_0\longrightarrow0 .
+\end{equation}
+Indeed, reaching $d\ge b_0R$ has vanishing probability by \eqref{eq:rad} and \eqref{eq:moment}. A nonzero planar Brownian starting point does not hit the origin, so $d$ cannot vanish on this passage by \eqref{eq:clock} and absorption at $U=0$. A visit of $Z$ to the central ray triggers $A_0$ unless interrupted.
+
+\begin{lemma}[Tangential limit]\label{tangent}
+Let $C_*$ have the standard Cauchy distribution. As $d_0/R_0\to0$, the law of $D_\zeta/d_0$ is approximated by the mixture
+\begin{equation}\label{eq:mix}
+ (1-\pi)\delta_e+\pi\,\mathcal L\left(
+ m\big(m\cdot e+|n\cdot e|C_*/\sqrt3\big)\right),
+ \qquad \pi=\Prob(A_0).
+\end{equation}
+The error tends to zero uniformly for bounded Lipschitz tests of norm at most one and for the test $x\mapsto |x|^s$ for each fixed $0<s<1$. Uniformity includes the starting angle, the direction $e$, the choice of a coupling and $v\in\calK$.
+\end{lemma}
+
+\begin{proof}
+The assertion is exact off $A_0$. On $A_0$, $D_\nu=D_0$ and $R_\nu/d_0\to\infty$ in probability by \eqref{eq:rad}. For each fixed $B<\infty$,
+\begin{equation}\label{eq:wait}
+ \Prob(A_0,\ \zeta-\nu<Bd_0^2)=o(1).
+\end{equation}
+Indeed, the probability of interruption tends to zero. At $\nu$ with $R_\nu/d_0$ large, the distance of $Z_\nu$ from the angular exit is at least $cR_\nu$, since $|n\cdot Z_\nu|\le d_0$. The conditional second moment of the maximum displacement of $Z$ over $Bd_0^2$ is bounded by $CBd_0^2$.
+
+We claim that $\ind_{A_0}|U_\zeta|/d_0\to0$ in probability. Scale space by $d_0$ and time by $d_0^2$ from $\nu$. In these units $|U|$ is a nonnegative local martingale starting at most at one. Fix $0<u<z$. The probability of first reaching $|U|\le u$ and subsequently exceeding $z$ is at most $u/z$. If $|U|$ stays above $u$ for the first $B$ units and the passage continues that long, the sign is fixed. For positive sign the bracket in \eqref{eq:clock} accumulates at rate at least $\inf_{\calK}\gamma^2>0$ whenever $0<n\cdot Z<u$. For negative sign use $-u<n\cdot Z<0$. Up to the passage end, the scaled $n\cdot Z$ is a Brownian motion of constant variance rate starting in $[-1,1]$. Extend it with that rate beyond the end. Its occupation of either interval up to $B$ tends to infinity in probability uniformly over the indicated starting points and rates. This follows by first hitting the midpoint and then using Brownian recurrence and scaling. On the other hand, the total stopped bracket of the scaled $U$ is tight, bounded in law by the Brownian time to hit zero from one. Use \eqref{eq:wait}, then let $B\to\infty$ and $u\downarrow0$ to prove the claim.
+
+On $A_0$ continue the time-changed planar motion from $\zeta$ until its normal coordinate reaches zero. Conditional at $\nu$ the resulting tangent coordinate divided by $d_0$ has precisely the Cauchy law in \eqref{eq:mix}. Conditional at $\zeta$ the extra displacement divided by $d_0$ has Cauchy scale $|U_\zeta|/(\sqrt3 d_0)$, so it tends to zero in probability on $A_0$. This proves the approximation. Uniform integrability for the power test follows from \eqref{eq:moment} applied with a larger exponent and the same bound for the completion. None of these steps conditions the Cauchy exit on the side of angular exit.
+\end{proof}
+
+\section{Contraction in two passages}
+
+For a unit direction $e$ define the tangential moment
+\[
+ B_s(e,n)=\E\big|m\cdot e+|n\cdot e| C_*/\sqrt3\big|^s .
+\]
+The Poisson integral of $|x|^s$ in a half-plane, $0<s<1$, gives
+\begin{equation}\label{eq:poisson}
+ B_s(e,n)=|z|^s\frac{\cos(s\arg z)}{\cos(\pi s/2)},\qquad
+ z=|m\cdot e|+\mathrm i |n\cdot e|/\sqrt3 .
+\end{equation}
+For completeness, the integral is homogeneous of degree $s$ and harmonic, has boundary data $|x|^s$ and is even in the real coordinate. Its angular equation is $f''+s^2f=0$ with these boundary values, which yields \eqref{eq:poisson}. In particular,
+\[
+ B_s(e,n)=1+\frac{s}{2}\log\big(1-\tfrac23(n\cdot e)^2\big)+O(s^2)
+\]
+uniformly in direction. Thus $B_s\le1+C s^2$, with $B_s\le1-c s+C s^2$ whenever $|n\cdot e|\ge1/2$.
+
+\begin{lemma}\label{two}
+Start with $0<d_0<b_0R_0$. Run two successive stopped passages, finishing at the first interrupt if there is one. Denote the resulting time by $\sigma$. There are $c_1,s_0>0$ such that for $0<s\le s_0$,
+\begin{equation}\label{eq:two}
+ \limsup_{a\downarrow0}\ \sup_{0<d_0/R_0\le a}
+ \E (d_\sigma/d_0)^s \le 1-c_1s .
+\end{equation}
+The supremum includes all admissible parameters and couplings as above.
+\end{lemma}
+
+\begin{proof}
+Let $d_1$ be the difference norm at the first end and $Y=d_1/d_0$. For fixed $s$, Lemma~\ref{tangent} gives $\E Y^s\le1+Cs^2+o(1)$.
+With probability bounded below, the first passage is uninterrupted, $1/4<Y<4$, and the direction of the difference is within $1/4$ in Euclidean distance of one of the two unit tangents to the first line. Indeed, the completed Cauchy projection in \eqref{eq:mix} has absolute value in $(1/2,2)$ with probability bounded away from zero uniformly in $e$. This follows by compactness, including the zero-scale limit of magnitude one. Use the completion on $A_0$, \eqref{eq:prob} and the convergence in probability in its construction.
+
+Call this event $E$. Whichever adjacent face comes next, its normal $n'$ satisfies $|n'\cdot D_1/d_1|\ge\sqrt3/2-1/4>1/2$ on $E$, where $D_1$ is the first end difference. Conditional on the first end, use Lemma~\ref{tangent} and \eqref{eq:prob} for the next passage. Its conditional moment multiplier is at most
+\[
+ 1+Cs^2-c' s\ind_E+o(1).
+\]
+Here the error tends to zero after multiplication by $Y^s$ and integration. In detail, the second starting ratio tends to zero in probability by \eqref{eq:moment} and \eqref{eq:rad}. The errors are bounded for fixed $s$ by \eqref{eq:moment} and $Y^s$ is uniformly integrable. On an interrupt use multiplier one. Since $\E[Y^s\ind_E]$ is bounded below by a positive constant, the resulting upper bound is $1-c''s+O(s^2)+o(1)$. Decreasing $s_0$ proves \eqref{eq:two}.
+\end{proof}
+
+\section{A contraction at every nonzero separation}
+
+We record a block estimate with parameters chosen uniformly near $v^*$. In all blocks the initial size $M_0$ and the starting directions are arbitrary.
+
+\begin{proposition}\label{block}
+There exist $a\in(0,b_0)$, $0<p<q<1$, $\kappa_0>0$, $\delta>0$ and $C<\infty$ such that for $\kappa\le\kappa_0$ and every $d_0>0$ there is a finite positive stopping time $\sigma$ with
+\begin{equation}\label{eq:block}
+ \E V_\sigma\le(1-\delta)V_0,\qquad
+ \E\sup_{u\le\sigma} V_u\le C V_0 .
+\end{equation}
+Here $V$ is given by \eqref{eq:V}.
+\end{proposition}
+\begin{proof}
+If $d_0<aR_0$, use the two passages of Lemma~\ref{two}. Throughout the block $M=R$, and for $0<p<q$,
+\[
+ \frac{V_u}{V_0}\le (d_u/d_0)^q(R_u/R_0)^{p-q}.
+\]
+By Cauchy--Schwarz, \eqref{eq:rad} and \eqref{eq:two}, the upper limit as $a\downarrow0$ of the expected final ratio is at most
+\[
+ (1-2c_1 q)^{1/2}(1+C\kappa q+Cq^2)^{1/2}.
+\]
+Choose $q$ small, then $\kappa_0$ small and finally $a$ small to get a strict contraction uniformly for $0<p<q$. The supremum estimate follows from the same inequality, \eqref{eq:rad} and two conditional applications of \eqref{eq:moment}, choosing $2q<1$ and $2q<\lambda$.
+
+If $d_0\ge aR_0$, use a time interval of length $M_0^2$. Scale so $M_0=1$. We show there are constants $l_0>0$ and $K<\infty$ for which
+\begin{equation}\label{eq:push}
+ \Prob\{d_1\le (a/2)R_1,\ M_1\le K\}\ge l_0 ,
+\end{equation}
+where subscripts now denote physical time. Initially both projected positions are bounded by a uniform constant. Under a Brownian drift change on $[0,1]$ give $W$ drift $(-L,0,L)$. With probability at least $1/2$ under the new law the six martingale parts of the named coordinate increments all stay bounded by a fixed $B$ in absolute value, by the maximal inequality. On this event both systems are ordered by index from time $t_0=C_0/L$ to time one, since every volatility lies in a fixed positive compact interval. Here $C_0$ is a sufficiently large constant depending on $B$ and the initial bound. At $t_0$ the projected norms are bounded by a constant independent of $L$, and the difference remains unchanged thereafter. At time one $R_1\ge cL-C$ and $M_1\le C(1+L)$. Fix $L$ sufficiently large for the desired ratio. Cauchy--Schwarz applied to the drift-change density, whose second moment is $\exp(2L^2)$, gives \eqref{eq:push} with a strictly positive uniform probability.
+
+In this case $V_0=1$. We have $\E\sup_{u\le1} M_u^2\le C$ under the original law, uniformly. On the event in \eqref{eq:push}, $V_1\le 2^{-q}K^p$. Elsewhere $V_1\le M_1^p$ and $\E[(M_1^p-1)^+]\to0$ uniformly as $p\downarrow0$, for instance by $x^p-1\le p(x-1)$ for $x\ge1$, $p\le1$. Take $p>0$ small enough for strict contraction. The uniform second moment bound proves the supremum estimate as well.
+\end{proof}
+
+\section{Repeated visits to the vertex}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Retain the constants of Proposition~\ref{block}. Fix $\eta=p/2$ and further restrict the neighborhood so that $\kappa\le\min(\kappa_0,\eta/4)$. All earlier constants continue to work.
+
+Starting at any stopping time with $d>0$, iterate the blocks until $d=0$ at an endpoint or an accumulation of endpoints. The expected sum of the block suprema of $V$ is bounded by $CV_{\rm start}/\delta$, conditionally at the start, by \eqref{eq:block}. If the endpoints accumulate in finite time, then $V$ tends to zero there by summability and continuity, hence $d=0$ there. From any equality off the vertex, equality persists up to the next vertex by local uniqueness. In particular, starting with $M=r>0$, until the next time $M\le r/2$ we have the conditional estimate
+\begin{equation}\label{eq:exc}
+ \Prob\{\text{$V$ reaches $z$ on this interval}\mid\F_{\rm start}\}
+ \le C' r^p/z,\qquad z>0 .
+\end{equation}
+Indeed the iterated blocks cover the interval up to a possible equality, after which $V=0$ for the remainder. A block that goes beyond the interval is counted in full. If $d=0$ initially, local uniqueness gives the estimate directly.
+
+Now start the two solutions from the same point. Up to the first simultaneous vertex they agree in projection. From that vertex start counting successive visits $S_j$ to $M=r$, each followed by the first return to $M\le r/2$ before the next count. Denote the number of starts up to time $T$ by $N_r(T)$. Then, for $0<r<1/2$,
+\begin{equation}\label{eq:visits}
+ \E N_r(T)\le C_T r^{-\eta}.
+\end{equation}
+To see this, at each start the conditional probability of staying in $r/2<M<2r$ for $c_*r^2$ time units is at least $1/2$ for a uniform $0<c_*<1$. This follows by the martingale maximal inequality for $Z,\widetilde Z$ and uniform continuity of the homogeneous size function $M$ on the compact normalized initial set. The intervals of this length truncated at the first exit of the annulus are disjoint. Each contributes at least $c_* r^2/2$ in conditional expectation to the occupation of $R\le2r$ before $T+1$ when $S_j\le T$. Lemma~\ref{occ} proves \eqref{eq:visits}.
+
+For fixed $z>0$ take $r^p<z$. Since $V\le M^p$, a visit to $V\ge z$ by $T$ must belong to a counted interval. By \eqref{eq:exc} and \eqref{eq:visits},
+\[
+ \Prob\{\sup_{t\le T}V_t\ge z\}
+ \le C_T z^{-1}r^{p-\eta}\longrightarrow0 .
+\]
+Hence $D=0$ identically. Equal projections give identical ranks and therefore identical named integrands. Equal initial values give $X=\widetilde X$. Weak existence and the Yamada--Watanabe theorem \cite{YW} yield a global strong solution. For clarity, the driftless collision assertion can be seen directly from \eqref{eq:log}. Start off the vertex and suppose $\tau=\infty$. The clock $s(t)=\int_0^t\rho_u^{-2}\dd u$ must diverge, since a finite limit would give finite martingale bracket and hence a finite limiting log radius, contradicting finiteness of the clock. In the inverse clock $t(s)$ the bracket of $N$ is between $s$ and $Cs$. The Brownian strong law and time change therefore give $\log R_{t(s)}=-\kappa s+o(s)$. Since $\kappa>0$, this implies
+\[
+ \lim_{s\to\infty} t(s)=\int_0^\infty\rho_{t(u)}^2\dd u
+ \le C\int_0^\infty R_{t(u)}^2\dd u<\infty ,
+\]
+contrary to $\tau=\infty$ and local finiteness of the clock before $\tau$.
+\end{proof}
+
+\begin{remark}
+For two consecutive faces the typical tangential factor has mean logarithm $-\tfrac12\log 2$ when the incoming difference is exactly tangent to the first face. This follows by putting $|n\cdot e|=\sqrt3/2$ in \eqref{eq:poisson}. It matters that the input to the second face is produced by the first. A bound for one fixed face alone gives no strict contraction on its tangent line.
+\end{remark}
+
+\begin{remark}
+A first hit of the vertex does not justify restarting a strong solution there without an additional argument. In the proof, the small exponent $p$ in the block estimate is fixed on a parameter set before the exponent $\eta$ in the visit bound is chosen. This order permits the cost of all visits to a shrinking neighborhood to tend to zero.
+\end{remark}
+
+\begin{thebibliography}{99}
+\bibitem{BP} R. F. Bass and \'E. Pardoux.
+Uniqueness for diffusions with piecewise constant coefficients.
+\emph{Probab. Theory Related Fields} \textbf{76} (1987), 557--572.
+\bibitem{IK} T. Ichiba and I. Karatzas.
+Degenerate competing three-particle systems.
+\emph{Bernoulli} \textbf{28} (2022), 2067--2094.
+\href{https://arxiv.org/abs/2006.04970}{arXiv:2006.04970}.
+\bibitem{IKS} T. Ichiba, I. Karatzas and M. Shkolnikov.
+Strong solutions of stochastic equations with rank-based coefficients.
+\emph{Probab. Theory Related Fields} \textbf{156} (2013), 229--248.
+\href{https://doi.org/10.1007/s00440-012-0426-3}{doi:10.1007/s00440-012-0426-3}.
+\bibitem{Prokaj} V. Prokaj.
+The solution of the perturbed Tanaka-equation is pathwise unique.
+\emph{Ann. Probab.} \textbf{41} (2013), 2376--2400.
+\href{https://arxiv.org/abs/1104.0740}{arXiv:1104.0740}.
+\bibitem{YW} T. Yamada and S. Watanabe.
+On the uniqueness of solutions of stochastic differential equations.
+\emph{J. Math. Kyoto Univ.} \textbf{11} (1971), 155--167.
+\end{thebibliography}
+\end{document}
+
